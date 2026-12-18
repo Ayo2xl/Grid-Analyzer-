@@ -2,6 +2,7 @@
 #include <fstream>
 #include <vector>
 #include <sstream>
+#include <iomanip>
 using namespace std;
 
 struct Data {   // to save multiple data points
@@ -50,12 +51,17 @@ int main() {
     }
 
 // Analyzing DATA 
+//Record From
+cout << "Record From: " << datas[0].date << " " << datas[0].time << endl;
+//record ends 
+cout << "Record Ends: " << datas[datas.size()-1].date << " " << datas[datas.size()-1].time << endl;
 //1.Total demand.
     double totalDemand = 0;
     for(int i = 0; i < datas.size(); i++) {
         totalDemand += datas[i].demand;
     }
-    cout << "Total Demand Recorded: " << totalDemand << endl;
+    cout << fixed << setprecision(2); // set precision for floating point output
+    cout << "Total Demand Recorded: " << totalDemand << " MWh" << endl;
 
 
     //2. Average Demand;
@@ -74,7 +80,7 @@ int main() {
             peakTime = datas[i].time;
         }
     }
-    cout << "Peak Demand Recorded: " << peakDemand << endl;
+    cout << "Peak Demand Recorded: " << peakDemand  <<" MWh"<< endl;
 
     //4. Lowest Demand Recorded;
     double lowestDemand = datas[0].demand;
@@ -87,7 +93,7 @@ int main() {
             lowestTime = datas[i].time;
         }
     }
-    cout << "Lowest Demand Recorded: " << lowestDemand << endl;
+    cout << "Lowest Demand Recorded: " << lowestDemand << " MWh" << endl;
 
     //5 Date and Hour of Peak Demand Recorded;
     cout << "Date of Peak Demand Recorded: " << peakDate << endl;
@@ -100,4 +106,69 @@ int main() {
     //7. Total number of data points recorded;
     int totalRecords = datas.size();
     cout << "Total Number of Data Points Recorded: " << totalRecords << endl;
+
+    // Average Demand per day
+
+    //remember to put it in a seperate file 
+    ofstream outputFile("average_demand_per_day.csv");
+    if(!outputFile) {
+        cout << "Error creating output file" << endl;
+        return 1;
+    }
+    outputFile << "Date,Average Demand" << endl;
+    for(int i = 0; i < datas.size(); ) {
+       string currentDate = datas[i].date;
+       double dailyTotal = 0;
+       int dailyCount = 0;
+         while(i < datas.size() && datas[i].date == currentDate) {
+                dailyTotal += datas[i].demand;
+                dailyCount++;
+                i++;
+          }
+          double dailyAverage = dailyTotal / dailyCount;
+          outputFile << currentDate << "," << dailyAverage << endl;
+    }
+    outputFile.close();
+
+    //daily peak demand
+    ofstream peakOutputFile("daily_peak_demand.csv");
+    if(!peakOutputFile) {
+        cout << "Error creating output file" << endl;
+        return 1;
+    }
+    peakOutputFile << "Date,Peak Demand" << endl;
+    for(int i = 0; i < datas.size(); ) {
+        string currentDate = datas[i].date;
+        double dailyPeak = datas[i].demand;
+        while (i < datas.size() && datas[i].date == currentDate) {
+            if(datas[i].demand > dailyPeak) {
+                dailyPeak = datas[i].demand;
+            }
+            i++;
+        }
+        peakOutputFile << currentDate << "," << dailyPeak << endl;
+    }
+    peakOutputFile.close();
+
+
+    //daily lowest demand
+    ofstream lowestOutputFile("daily_lowest_demand.csv");
+    if(!lowestOutputFile) {
+        cout << "Error creating output file" << endl;
+        return 1;
+    }
+    lowestOutputFile << "Date,Lowest Demand" << endl;
+    for(int i = 0; i < datas.size(); ) {
+        string currentDate = datas[i].date;
+        double dailyLowest = datas[i].demand;
+        while (i < datas.size() && datas[i].date == currentDate) {
+            if(datas[i].demand < dailyLowest) {
+                dailyLowest = datas[i].demand;
+            }
+            i++;
+        }
+        lowestOutputFile << currentDate << "," << dailyLowest << endl;
+    }
+    lowestOutputFile.close();
+
 }
