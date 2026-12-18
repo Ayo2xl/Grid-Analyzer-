@@ -52,21 +52,28 @@ int main() {
 
 // Analyzing DATA 
 //Record From
-cout << "Record From: " << datas[0].date << " " << datas[0].time << endl;
+ofstream dataSummaryFile("data_summary.csv");
+if(!dataSummaryFile) {
+    cout << "Error creating output file" << endl;
+    return 1;
+}
+
+dataSummaryFile << "Summary of Data Analysis" << endl;
+dataSummaryFile << "Record Starts: " << datas[0].date << " " << datas[0].time << endl;
 //record ends 
-cout << "Record Ends: " << datas[datas.size()-1].date << " " << datas[datas.size()-1].time << endl;
+dataSummaryFile << "Record Ends: " << datas[datas.size()-1].date << " " << datas[datas.size()-1].time << endl;
 //1.Total demand.
     double totalDemand = 0;
     for(int i = 0; i < datas.size(); i++) {
         totalDemand += datas[i].demand;
     }
-    cout << fixed << setprecision(2); // set precision for floating point output
-    cout << "Total Demand Recorded: " << totalDemand << " MWh" << endl;
+    dataSummaryFile << fixed << setprecision(2); // set precision for floating point output
+    dataSummaryFile << "Total Demand Recorded: " << totalDemand << " MWh" << endl;
 
 
     //2. Average Demand;
     double averageDemand = totalDemand / datas.size();
-    cout << "Average Demand Recorded: " << averageDemand << endl;
+    dataSummaryFile << "Average Demand Recorded: " << averageDemand << endl;
 
 
     //3.Peak Demand Recorded;
@@ -80,7 +87,7 @@ cout << "Record Ends: " << datas[datas.size()-1].date << " " << datas[datas.size
             peakTime = datas[i].time;
         }
     }
-    cout << "Peak Demand Recorded: " << peakDemand  <<" MWh"<< endl;
+    dataSummaryFile << "Peak Demand Recorded: " << peakDemand  <<" MWh"<< endl;
 
     //4. Lowest Demand Recorded;
     double lowestDemand = datas[0].demand;
@@ -93,19 +100,21 @@ cout << "Record Ends: " << datas[datas.size()-1].date << " " << datas[datas.size
             lowestTime = datas[i].time;
         }
     }
-    cout << "Lowest Demand Recorded: " << lowestDemand << " MWh" << endl;
+    dataSummaryFile << "Lowest Demand Recorded: " << lowestDemand << " MWh" << endl;
 
     //5 Date and Hour of Peak Demand Recorded;
-    cout << "Date of Peak Demand Recorded: " << peakDate << endl;
-    cout << "Time of Peak Demand Recorded: " << peakTime << endl;
+    dataSummaryFile << "Date of Peak Demand Recorded: " << peakDate << endl;
+    dataSummaryFile << "Time of Peak Demand Recorded: " << peakTime << endl;
 
     //6 Date and Hour of Lowest Demand Recorded;
-    cout << "Date of Lowest Demand Recorded: " << lowestDate << endl;
-    cout << "Time of Lowest Demand Recorded: " << lowestTime << endl;
+    dataSummaryFile << "Date of Lowest Demand Recorded: " << lowestDate << endl;
+    dataSummaryFile << "Time of Lowest Demand Recorded: " << lowestTime << endl;
 
     //7. Total number of data points recorded;
     int totalRecords = datas.size();
-    cout << "Total Number of Data Points Recorded: " << totalRecords << endl;
+    dataSummaryFile << "Total Number of Data Points Recorded: " << totalRecords << endl;
+
+    dataSummaryFile.close();
 
     // Average Demand per day
 
