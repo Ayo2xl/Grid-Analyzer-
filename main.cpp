@@ -13,10 +13,10 @@ struct Data {   // to save multiple data points
 
 int main() {
     
-    ifstream file("ercot_demand.csv"); // open input file
+    ifstream file("ercot_demand.csv"); 
 
     if(!file) {
-        cout << "Error opening file" << endl; // display error message
+        cout << "Error opening file" << endl; 
         return 1;
     }
 // by addding
@@ -38,7 +38,7 @@ int main() {
         //from data struct.
         entry.date = line.substr(0,10);
         entry.time = line.substr(11,2);
-        entry.demand = stod(line.substr(14));
+        entry.demand = stod(line.substr(14)); // string to double 
 
         datas.push_back(entry);
 
